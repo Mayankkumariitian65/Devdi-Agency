@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="devdiLogoGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B19FF" />
+      <stop offset="50%" stop-color="#A020F0" />
+      <stop offset="100%" stop-color="#35B8FF" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#050414" />
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="url(#devdiLogoGrad)" stroke-width="2" stroke-opacity="0.7" />
+  <!-- Custom D-shaped symbol -->
+  <path d="M16 16H31C40.9411 16 49 24.0589 49 34C49 43.9411 40.9411 52 31 52H16V16Z" stroke="url(#devdiLogoGrad)" stroke-width="4" stroke-linejoin="round" />
+  <!-- Coding symbol inside the D -->
+  <path d="M27 29L22.5 34L27 39" stroke="#35B8FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M35 29L39.5 34L35 39" stroke="#A020F0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M32.5 27.5L29.5 40.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+</svg>

@@ -1,0 +1,258 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   DEVdi Official Dark-Only Brand Design System
+   - Background: #050414
+   - Deep Navy:  #09071A
+   - Dark Purple:#17102B
+   - Primary:    #8B19FF
+   - Secondary:  #A020F0
+   - Accent:     #35B8FF
+   - Text:       #FFFFFF
+   - Soft White: #F8FAFC
+   - Muted Text: #B9B5CC
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  --bg-obsidian: #050414;
+  --bg-navy: #09071a;
+  --bg-purple: #17102b;
+  --primary: #8b19ff;
+  --secondary: #a020f0;
+  --accent: #35b8ff;
+  --text-white: #ffffff;
+  --text-soft: #f8fafc;
+  --text-muted: #b9b5cc;
+
+  --border-subtle: rgba(185, 181, 204, 0.14);
+  --border-strong: rgba(139, 25, 255, 0.42);
+  --glass-bg: rgba(9, 7, 26, 0.72);
+  --shadow-cinematic: 0 26px 64px -22px rgba(0, 0, 0, 0.85), 0 0 36px -14px rgba(139, 25, 255, 0.24);
+
+  accent-color: #8b19ff;
+  scrollbar-color: #463a6e #050414;
+}
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #050414;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #3a2d62;
+    border-radius: 999px;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #050414;
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #050414;
+  color: #ffffff;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 1000;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.75rem;
+  background: #09071a;
+  color: #ffffff;
+  border: 2px solid #35b8ff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+:where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2.5px solid #35b8ff;
+  outline-offset: 3px;
+}
+
+/* Glassmorphism & Brand Gradients */
+.devdi-glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-cinematic);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition: border-color 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.devdi-gradient-text {
+  background: linear-gradient(120deg, #8b19ff 0%, #a020f0 45%, #35b8ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.devdi-gradient-bg {
+  background: linear-gradient(135deg, #8b19ff 0%, #a020f0 50%, #35b8ff 100%);
+}
+
+.devdi-space-glow {
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(139, 25, 255, 0.16), transparent 44%),
+    radial-gradient(circle at 85% 25%, rgba(53, 184, 255, 0.14), transparent 44%),
+    radial-gradient(circle at 50% 85%, rgba(160, 32, 240, 0.12), transparent 48%);
+}
+
+/* 3D perspective card tilt & animated border glow */
+.card-3d-tilt {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.35s ease;
+  transform-style: preserve-3d;
+}
+
+.devdi-tilt-surface {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.devdi-tilt-surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(125deg, rgba(139, 25, 255, 0.72), rgba(53, 184, 255, 0.72), rgba(160, 32, 240, 0.72));
+  background-size: 200% 200%;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.devdi-tilt-surface:hover::before {
+  opacity: 1;
+  animation: devdi-border-shift 3s linear infinite;
+}
+
+@keyframes devdi-border-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card-3d-tilt:hover {
+    transform: perspective(1000px) translateY(-6px) rotateX(2deg) rotateY(-2deg) scale(1.03);
+    border-color: rgba(53, 184, 255, 0.48);
+  }
+}
+
+/* ==========================================================================
+   Right-to-Left Infinite Marquees (Tech Stack & Team Carousel)
+   ========================================================================== */
+@keyframes marquee-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-wrapper {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+}
+
+.marquee-track-rtl {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-rtl 38s linear infinite;
+}
+
+.team-marquee-track-rtl {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-rtl 46s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track-rtl,
+.marquee-wrapper:hover .team-marquee-track-rtl,
+.marquee-paused .marquee-track-rtl,
+.marquee-paused .team-marquee-track-rtl {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track-rtl,
+  .team-marquee-track-rtl {
+    animation: none;
+  }
+}
+
+/* Forced colors support */
+@media (forced-colors: active) {
+  .devdi-glass,
+  .card-3d-tilt {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+  .devdi-gradient-text {
+    background: none;
+    color: Highlight;
+  }
+}
