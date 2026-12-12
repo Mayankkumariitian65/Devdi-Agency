@@ -5,7 +5,7 @@ import { ArrowUpRight, GraduationCap } from 'lucide-react';
 import { RevealCard } from '../MotionPrimitives';
 import { useMotionPreference } from '../../hooks/useMotionPreference';
 
-export default function TeamCard({ member }) {
+export default function TeamCard({ member, className = '', animateImmediately = false }) {
   const cardRef = useRef(null);
   const { prefersReducedMotion } = useMotionPreference();
   const [imgFailed, setImgFailed] = useState(false);
@@ -37,7 +37,10 @@ export default function TeamCard({ member }) {
   };
 
   return (
-    <RevealCard className="w-[310px] shrink-0 sm:w-[400px] lg:w-[480px]">
+    <RevealCard
+      animateImmediately={animateImmediately}
+      className={`h-full w-full ${className}`}
+    >
       <article
         ref={cardRef}
         onMouseMove={handleMouseMove}

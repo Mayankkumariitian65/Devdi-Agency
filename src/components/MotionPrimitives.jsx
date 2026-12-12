@@ -81,12 +81,26 @@ export function RevealCard({
   children,
   delay = 0,
   reversible = false,
+  animateImmediately = false,
   className = '',
 }) {
   const { prefersReducedMotion } = useMotionPreference();
 
   if (prefersReducedMotion) {
     return <div className={className}>{children}</div>;
+  }
+
+  if (animateImmediately) {
+    return (
+      <motion.div
+        initial={{ opacity: 0, scale: 0.9, y: 20 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] }}
+        className={className}
+      >
+        {children}
+      </motion.div>
+    );
   }
 
   return (
@@ -108,6 +122,7 @@ export function TiltCard({
   children,
   delay = 0,
   reversible = false,
+  animateImmediately = false,
   maxTilt = 6,
   hoverScale = 1.03,
   glowColor = 'rgba(139, 25, 255, 0.24)',
@@ -138,7 +153,12 @@ export function TiltCard({
   };
 
   return (
-    <RevealCard delay={delay} reversible={reversible} className={className}>
+    <RevealCard
+      delay={delay}
+      reversible={reversible}
+      animateImmediately={animateImmediately}
+      className={className}
+    >
       <div
         ref={cardRef}
         onMouseMove={handleMouseMove}

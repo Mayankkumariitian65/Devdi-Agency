@@ -1,10 +1,10 @@
 import { Mail, MessageCircle, Facebook, Instagram, Linkedin, Sparkles, ArrowUpRight } from 'lucide-react';
 import {
   buildMailtoUrl,
-  buildWhatsAppUrl,
   isConfiguredUrl,
   siteConfig,
 } from '../../data/siteConfig';
+import { getWhatsAppURL } from '../../config/contact';
 import { TextReveal, TiltCard } from '../MotionPrimitives';
 
 export default function ContactSection() {
@@ -85,28 +85,28 @@ export default function ContactSection() {
                 </a>
               </TiltCard>
 
-              <TiltCard delay={0.22} maxTilt={6} hoverScale={1.03} glowColor="rgba(139, 25, 255, 0.28)">
+              <TiltCard delay={0.22} maxTilt={6} hoverScale={1.03} glowColor="rgba(37, 211, 102, 0.25)">
                 <a
-                  href={buildWhatsAppUrl()}
+                  href={getWhatsAppURL()}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Chat with DEVdi on WhatsApp"
-                  className="devdi-gradient-bg group flex h-full items-center justify-between rounded-2xl p-5 text-left shadow-[0_14px_34px_-8px_rgba(139,25,255,0.65)]"
+                  className="group flex h-full items-center justify-between rounded-2xl border border-[#25D366]/40 bg-gradient-to-br from-[#09071A] via-[#101C26] to-[#0A251D] p-5 text-left shadow-[0_14px_34px_-8px_rgba(37,211,102,0.32)] transition-all hover:border-[#25D366]"
                 >
                   <div className="flex items-center gap-3.5">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white transition-transform duration-300 group-hover:scale-110">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#25D366]/20 text-[#25D366] transition-transform duration-300 group-hover:scale-110">
                       <MessageCircle className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <div>
                       <span className="block font-display text-sm font-bold text-white">
                         Chat on WhatsApp
                       </span>
-                      <span className="mt-0.5 block text-xs text-white/85">
-                        Quick Agency Response
+                      <span className="mt-0.5 block font-mono-code text-[11px] text-[#B9B5CC]">
+                        +91 8797787409
                       </span>
                     </div>
                   </div>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-[#25D366] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                 </a>
               </TiltCard>
             </div>

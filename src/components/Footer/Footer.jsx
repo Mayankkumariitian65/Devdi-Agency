@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom';
 import { ArrowUp, Facebook, Instagram, Linkedin, Mail, MessageCircle } from 'lucide-react';
 import BrandLogo from '../BrandLogo';
 import { RevealCard } from '../MotionPrimitives';
-import { buildMailtoUrl, buildWhatsAppUrl, isConfiguredUrl, siteConfig } from '../../data/siteConfig';
+import { buildMailtoUrl, isConfiguredUrl, siteConfig } from '../../data/siteConfig';
+import { getWhatsAppURL } from '../../config/contact';
 import { servicesData } from '../../data/services';
 
 export default function Footer() {
@@ -46,25 +47,33 @@ export default function Footer() {
               {siteConfig.shortDescription}
             </p>
 
-            {socialItems.length > 0 && (
-              <div className="flex flex-wrap items-center gap-2.5 pt-2">
-                {socialItems.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <a
-                      key={item.label}
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`DEVdi on ${item.label}`}
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-[#050414]/80 text-[#B9B5CC] transition-all hover:scale-105 hover:border-[#35B8FF] hover:text-[#35B8FF]"
-                    >
-                      <Icon className="h-4 w-4" aria-hidden="true" />
-                    </a>
-                  );
-                })}
-              </div>
-            )}
+            <div className="flex flex-wrap items-center gap-2.5 pt-2">
+              <a
+                href={getWhatsAppURL()}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="DEVdi on WhatsApp"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#25D366]/45 bg-[#050414]/85 text-[#25D366] transition-all hover:scale-110 hover:border-[#25D366] hover:shadow-[0_0_18px_rgba(37,211,102,0.45)]"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              </a>
+
+              {socialItems.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <a
+                    key={item.label}
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`DEVdi on ${item.label}`}
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-[#050414]/80 text-[#B9B5CC] transition-all hover:scale-105 hover:border-[#35B8FF] hover:text-[#35B8FF]"
+                  >
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                );
+              })}
+            </div>
           </RevealCard>
 
           <RevealCard delay={0.14} className="lg:col-span-2">
@@ -127,13 +136,14 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href={buildWhatsAppUrl()}
+                  href={getWhatsAppURL()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-[#B9B5CC] transition-colors hover:text-[#35B8FF]"
+                  aria-label="Chat with DEVdi on WhatsApp"
+                  className="inline-flex items-center gap-2 text-[#B9B5CC] transition-all hover:scale-[1.03] hover:text-[#25D366]"
                 >
-                  <MessageCircle className="h-4 w-4 shrink-0 text-[#8B19FF]" aria-hidden="true" />
-                  <span>WhatsApp</span>
+                  <MessageCircle className="h-4 w-4 shrink-0 text-[#25D366]" aria-hidden="true" />
+                  <span>WhatsApp (+91 8797787409)</span>
                 </a>
               </li>
             </ul>

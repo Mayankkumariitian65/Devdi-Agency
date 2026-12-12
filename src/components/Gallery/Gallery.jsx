@@ -18,60 +18,72 @@ const frameSlotClasses = [
 const frameRoleLabels = ['FEATURED FRAME', 'SECONDARY FOCUS', 'DETAIL STUDY', 'STUDIO SLOT'];
 
 export default function Gallery() {
+  // Always start sequentially at Slide 01 (Images 01-04) — never restored or randomized
   const [activeSlide, setActiveSlide] = useState(0);
   const [direction, setDirection] = useState(1);
-  const [isAutoPaused, setIsAutoPaused] = useState(false);
-  const [manualHoldUntil, setManualHoldUntil] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isUserPaused, setIsUserPaused] = useState(false);
+  const [isInView, setIsInView] = useState(false);
+  const [timerResetKey, setTimerResetKey] = useState(0);
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
+  const sectionRef = useRef(null);
   const touchStartX = useRef(null);
-  const lastWheelAt = useRef(0);
   const { prefersReducedMotion } = useMotionPreference();
 
   const totalSlides = gallerySlides.length;
   const currentSlide = gallerySlides[activeSlide] || gallerySlides[0];
   const isLightboxOpen = lightboxIndex !== null;
 
+  // Observe whether the Gallery section is actually visible in the viewport so autoplay
+  // never drifts ahead to slides 7-8 while the visitor is still reading earlier sections.
+  useEffect(() => {
+    const node = sectionRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setIsInView(true);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) {
+          setIsInView(entry.isIntersecting);
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
   const stepSlide = useCallback(
-    (nextIndex, manual = false) => {
-      const wrapped = (nextIndex + totalSlides) % totalSlides;
+    (nextIndex, isManual = false) => {
+      const wrapped = ((nextIndex % totalSlides) + totalSlides) % totalSlides;
       if (wrapped === activeSlide) return;
       setDirection(nextIndex >= activeSlide ? 1 : -1);
       setActiveSlide(wrapped);
-      if (manual) {
-        setManualHoldUntil(Date.now() + 9000);
+      if (isManual) {
+        setTimerResetKey((k) => k + 1);
       }
     },
     [activeSlide, totalSlides]
   );
 
-  // 5-second auto-progression pausing on hover, manual interaction cooldown, lightbox, or reduced motion
+  // Strict 5-second sequential autoplay only when Gallery is visible & unpaused
   useEffect(() => {
-    if (prefersReducedMotion || isAutoPaused || isLightboxOpen) return undefined;
+    if (prefersReducedMotion || !isInView || isHovered || isUserPaused || isLightboxOpen) {
+      return undefined;
+    }
 
     const timer = window.setInterval(() => {
-      if (Date.now() < manualHoldUntil) return;
       setDirection(1);
       setActiveSlide((prev) => (prev + 1) % totalSlides);
     }, 5000);
 
     return () => window.clearInterval(timer);
-  }, [prefersReducedMotion, isAutoPaused, isLightboxOpen, manualHoldUntil, totalSlides]);
-
-  // Controlled wheel/trackpad 3D slide transition without locking page vertical scroll at boundaries
-  const handleStageWheel = (e) => {
-    const now = Date.now();
-    const dominantDelta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-    if (Math.abs(dominantDelta) < 22) return;
-
-    const candidate = dominantDelta > 0 ? activeSlide + 1 : activeSlide - 1;
-    if (candidate < 0 || candidate >= totalSlides) return;
-
-    e.preventDefault();
-    if (now - lastWheelAt.current < 650) return;
-    lastWheelAt.current = now;
-    stepSlide(candidate, true);
-  };
+  }, [prefersReducedMotion, isInView, isHovered, isUserPaused, isLightboxOpen, timerResetKey, totalSlides]);
 
   const slideVariants = {
     enter: (dir) =>
@@ -79,8 +91,8 @@ export default function Gallery() {
         ? { opacity: 0 }
         : {
             opacity: 0,
-            scale: dir > 0 ? 0.84 : 1.08,
-            z: dir > 0 ? -160 : 80,
+            scale: dir > 0 ? 0.86 : 1.06,
+            z: dir > 0 ? -140 : 70,
             rotateX: dir > 0 ? 5 : -5,
           },
     center: {
@@ -94,18 +106,19 @@ export default function Gallery() {
         ? { opacity: 0 }
         : {
             opacity: 0,
-            scale: dir > 0 ? 0.92 : 0.84,
-            z: dir > 0 ? 80 : -160,
+            scale: dir > 0 ? 0.92 : 0.86,
+            z: dir > 0 ? 70 : -140,
             rotateX: dir > 0 ? -4 : 4,
           },
   };
 
   return (
     <section
+      ref={sectionRef}
       id="gallery"
       className="relative overflow-hidden bg-[#09071A]/80 py-20 sm:py-28"
-      onMouseEnter={() => setIsAutoPaused(true)}
-      onMouseLeave={() => setIsAutoPaused(false)}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
     >
       <div
         className="pointer-events-none absolute -top-20 left-1/3 h-80 w-80 rounded-full bg-[#8B19FF]/12 blur-[120px]"
@@ -116,7 +129,7 @@ export default function Gallery() {
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <TextReveal>
             <p className="font-mono-code text-xs font-semibold uppercase tracking-[0.22em] text-[#35B8FF] sm:text-sm">
@@ -127,12 +140,12 @@ export default function Gallery() {
             </h2>
             <p className="mt-3.5 max-w-xl text-base text-[#B9B5CC] sm:text-[17px]">
               Four curated visual frames per slide across a 52-slot exhibition stage. Explore with
-              wheel gestures, arrow keys, swipe, or auto-advance.
+              controls, arrow keys, touch swipe, or 5-second sequential playback.
             </p>
           </TextReveal>
 
           {/* Controls Bar */}
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="relative z-20 flex flex-wrap items-center gap-2.5">
             <span className="font-mono-code rounded-full border border-white/10 bg-[#050414]/80 px-3.5 py-1.5 text-xs text-[#B9B5CC]">
               Slide {String(activeSlide + 1).padStart(2, '0')} /{' '}
               {String(totalSlides).padStart(2, '0')}
@@ -140,11 +153,14 @@ export default function Gallery() {
 
             <button
               type="button"
-              onClick={() => setIsAutoPaused((prev) => !prev)}
-              aria-label={isAutoPaused ? 'Resume gallery auto-advance' : 'Pause gallery auto-advance'}
+              onClick={() => {
+                setIsUserPaused((prev) => !prev);
+                setTimerResetKey((k) => k + 1);
+              }}
+              aria-label={isUserPaused ? 'Resume gallery auto-advance' : 'Pause gallery auto-advance'}
               className="inline-flex h-10 items-center gap-1.5 rounded-full border border-white/15 bg-[#050414] px-3.5 text-xs font-medium text-[#B9B5CC] transition-colors hover:border-[#35B8FF] hover:text-white cursor-pointer"
             >
-              {isAutoPaused ? (
+              {isUserPaused ? (
                 <>
                   <Play className="h-3.5 w-3.5 text-[#35B8FF]" aria-hidden="true" />
                   <span>Resume</span>
@@ -152,7 +168,7 @@ export default function Gallery() {
               ) : (
                 <>
                   <Pause className="h-3.5 w-3.5 text-[#35B8FF]" aria-hidden="true" />
-                  <span>Auto 5s</span>
+                  <span>{isHovered ? 'Paused' : 'Auto 5s'}</span>
                 </>
               )}
             </button>
@@ -161,7 +177,7 @@ export default function Gallery() {
               type="button"
               onClick={() => stepSlide(activeSlide - 1, true)}
               aria-label="Previous gallery slide"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#050414] text-white transition-colors hover:border-[#35B8FF] cursor-pointer"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#050414] text-white transition-all hover:scale-105 hover:border-[#35B8FF] cursor-pointer"
             >
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -170,7 +186,7 @@ export default function Gallery() {
               type="button"
               onClick={() => stepSlide(activeSlide + 1, true)}
               aria-label="Next gallery slide"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#050414] text-white transition-colors hover:border-[#8B19FF] cursor-pointer"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#050414] text-white transition-all hover:scale-105 hover:border-[#8B19FF] cursor-pointer"
             >
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -183,10 +199,14 @@ export default function Gallery() {
           role="region"
           aria-roledescription="carousel"
           aria-label="DEVdi 4-image exhibition gallery"
-          onWheel={handleStageWheel}
           onKeyDown={(e) => {
-            if (e.key === 'ArrowRight') stepSlide(activeSlide + 1, true);
-            else if (e.key === 'ArrowLeft') stepSlide(activeSlide - 1, true);
+            if (e.key === 'ArrowRight') {
+              e.preventDefault();
+              stepSlide(activeSlide + 1, true);
+            } else if (e.key === 'ArrowLeft') {
+              e.preventDefault();
+              stepSlide(activeSlide - 1, true);
+            }
           }}
           onTouchStart={(e) => {
             touchStartX.current = e.touches[0].clientX;
@@ -199,7 +219,7 @@ export default function Gallery() {
             }
             touchStartX.current = null;
           }}
-          className="mt-10 outline-none focus-visible:ring-2 focus-visible:ring-[#35B8FF]/60 rounded-3xl"
+          className="mt-10 rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-[#35B8FF]/60"
           style={{ perspective: '1400px' }}
         >
           <AnimatePresence mode="wait" custom={direction}>
@@ -210,7 +230,7 @@ export default function Gallery() {
               initial="enter"
               animate="center"
               exit="exit"
-              transition={{ duration: prefersReducedMotion ? 0 : 0.72, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: prefersReducedMotion ? 0 : 0.68, ease: [0.22, 1, 0.36, 1] }}
               className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12"
             >
               {currentSlide.items.map((item, idx) => {
@@ -218,7 +238,8 @@ export default function Gallery() {
                 return (
                   <TiltCard
                     key={item.id}
-                    delay={idx * 0.08}
+                    animateImmediately
+                    delay={idx * 0.06}
                     maxTilt={5.5}
                     hoverScale={1.03}
                     glowColor={
@@ -291,7 +312,7 @@ export default function Gallery() {
         </div>
 
         {/* Slide Index Strip */}
-        <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
+        <div className="relative z-20 mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
           <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Select gallery slide">
             {gallerySlides.map((slide, idx) => (
               <button

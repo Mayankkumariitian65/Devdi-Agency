@@ -1,5 +1,7 @@
+import { contactConfig, getWhatsAppURL } from '../config/contact';
+
 // Centralized DEVdi Agency Configuration
-// Replace placeholder values with your live assets, contact email, WhatsApp number, and social URLs.
+// Contact email, WhatsApp number/message, media & social channels.
 
 export const siteConfig = {
   brand: 'DEVdi',
@@ -18,10 +20,8 @@ export const siteConfig = {
     // Official DEVdi Gmail address
     email: 'devdiagency@gmail.com',
     emailSubject: 'Project Enquiry',
-    // Replace with digits + country code (no '+' or spaces), e.g. "919876543210"
-    whatsappNumber: 'YOUR_WHATSAPP_NUMBER',
-    whatsappMessage:
-      'Hello DEVdi! I visited your website and would like to discuss a project.',
+    whatsappNumber: contactConfig.whatsappNumber,
+    whatsappMessage: contactConfig.whatsappMessage,
   },
   social: {
     // Leave bracketed placeholder or empty string to keep unconfigured social buttons hidden
@@ -45,8 +45,5 @@ export function buildMailtoUrl(customSubject) {
 }
 
 export function buildWhatsAppUrl(customMessage) {
-  const raw = siteConfig.contact.whatsappNumber || '';
-  const digits = raw.includes('YOUR_WHATSAPP') ? 'YOUR_WHATSAPP_NUMBER' : raw.replace(/[^\d]/g, '');
-  const text = encodeURIComponent(customMessage || siteConfig.contact.whatsappMessage);
-  return `https://wa.me/${digits}?text=${text}`;
+  return getWhatsAppURL(customMessage);
 }

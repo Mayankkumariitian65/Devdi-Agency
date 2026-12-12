@@ -2,7 +2,8 @@ import { Suspense, lazy, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowDown, ArrowUpRight, Sparkles } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, MessageCircle, Sparkles } from 'lucide-react';
+import { getWhatsAppURL } from '../../config/contact';
 import { useMotionPreference } from '../../hooks/useMotionPreference';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -79,9 +80,20 @@ export default function HeroSection() {
 
                 <a
                   href="#contact"
-                  className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-white/25 bg-[#09071A]/75 px-7 py-3 text-sm font-semibold text-white backdrop-blur-md transition-all hover:border-[#35B8FF] hover:text-[#35B8FF]"
+                  className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-white/25 bg-[#09071A]/75 px-7 py-3 text-sm font-semibold text-white backdrop-blur-md transition-all hover:scale-[1.03] hover:border-[#35B8FF] hover:text-[#35B8FF]"
                 >
                   <span>Let&apos;s Talk</span>
+                </a>
+
+                <a
+                  href={getWhatsAppURL()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Chat with DEVdi on WhatsApp"
+                  className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-[#25D366]/45 bg-[#09071A]/80 px-6 py-3 text-sm font-semibold text-white backdrop-blur-md transition-all duration-300 hover:scale-[1.03] hover:border-[#25D366] hover:shadow-[0_0_24px_-4px_rgba(37,211,102,0.45)]"
+                >
+                  <MessageCircle className="h-4 w-4 text-[#25D366]" aria-hidden="true" />
+                  <span>WhatsApp</span>
                 </a>
               </div>
             </motion.div>

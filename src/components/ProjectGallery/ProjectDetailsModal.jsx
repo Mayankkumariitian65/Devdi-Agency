@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
-import { ExternalLink, X } from 'lucide-react';
+import { ExternalLink, MessageCircle, X } from 'lucide-react';
 import ProjectArtwork from '../ProjectCard/ProjectArtwork';
+import { getWhatsAppURL } from '../../config/contact';
 
 export default function ProjectDetailsModal({ project, onClose }) {
   useEffect(() => {
@@ -78,10 +79,20 @@ export default function ProjectDetailsModal({ project, onClose }) {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="devdi-gradient-bg inline-flex min-h-[44px] items-center gap-2 rounded-full px-6 py-2.5 text-xs font-semibold text-white"
+              className="devdi-gradient-bg inline-flex min-h-[44px] items-center gap-2 rounded-full px-6 py-2.5 text-xs font-semibold text-white transition-transform hover:scale-[1.03]"
             >
               <span>Live Preview</span>
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <a
+              href={getWhatsAppURL()}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Enquire about ${project.title} on WhatsApp`}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#25D366]/55 bg-[#050414]/85 px-5 py-2.5 text-xs font-semibold text-white transition-all hover:scale-[1.03] hover:border-[#25D366]"
+            >
+              <MessageCircle className="h-4 w-4 text-[#25D366]" aria-hidden="true" />
+              <span>Discuss on WhatsApp</span>
             </a>
             <button
               type="button"

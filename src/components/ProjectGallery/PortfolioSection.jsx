@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowDown, ArrowUp, ArrowUpRight, ExternalLink } from 'lucide-react';
+import { ArrowDown, ArrowUp, ArrowUpRight, ExternalLink, MessageCircle } from 'lucide-react';
+import { getWhatsAppURL } from '../../config/contact';
 import { projectFilterCategories, projectsData } from '../../data/projects';
 import ProjectArtwork from '../ProjectCard/ProjectArtwork';
 import ProjectDetailsModal from './ProjectDetailsModal';
@@ -347,13 +348,26 @@ export default function PortfolioSection() {
               </p>
             </div>
 
-            <a
-              href="#contact"
-              className="devdi-gradient-bg inline-flex min-h-[48px] shrink-0 items-center gap-2.5 rounded-full px-7 py-3 text-sm font-semibold text-white shadow-[0_14px_34px_-10px_rgba(139,25,255,0.75)] transition-transform duration-300 hover:scale-[1.03]"
-            >
-              <span>Start a Project</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </a>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <a
+                href={getWhatsAppURL()}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Discuss your project on WhatsApp"
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-[#25D366]/55 bg-[#050414]/85 px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:scale-[1.03] hover:border-[#25D366] hover:shadow-[0_12px_28px_-8px_rgba(37,211,102,0.5)]"
+              >
+                <MessageCircle className="h-4 w-4 text-[#25D366]" aria-hidden="true" />
+                <span>WhatsApp Enquiry</span>
+              </a>
+
+              <a
+                href="#contact"
+                className="devdi-gradient-bg inline-flex min-h-[48px] items-center gap-2.5 rounded-full px-7 py-3 text-sm font-semibold text-white shadow-[0_14px_34px_-10px_rgba(139,25,255,0.75)] transition-transform duration-300 hover:scale-[1.03]"
+              >
+                <span>Start a Project</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </TiltCard>
       </div>
